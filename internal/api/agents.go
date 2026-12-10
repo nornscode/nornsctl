@@ -12,7 +12,7 @@ type AgentService struct {
 }
 
 func (s *AgentService) List() ([]Agent, error) {
-	data, err := s.Client.Get("/agents")
+	data, err := s.Client.Get("/subagents")
 	if err != nil {
 		return nil, err
 	}
@@ -26,7 +26,7 @@ func (s *AgentService) List() ([]Agent, error) {
 }
 
 func (s *AgentService) Get(id int) (*Agent, error) {
-	data, err := s.Client.Get(fmt.Sprintf("/agents/%d", id))
+	data, err := s.Client.Get(fmt.Sprintf("/subagents/%d", id))
 	if err != nil {
 		return nil, err
 	}
@@ -40,7 +40,7 @@ func (s *AgentService) Get(id int) (*Agent, error) {
 }
 
 func (s *AgentService) Create(input AgentCreate) (*Agent, error) {
-	data, err := s.Client.Post("/agents", input)
+	data, err := s.Client.Post("/subagents", input)
 	if err != nil {
 		return nil, err
 	}
@@ -54,7 +54,7 @@ func (s *AgentService) Create(input AgentCreate) (*Agent, error) {
 }
 
 func (s *AgentService) Update(id int, input AgentUpdate) (*Agent, error) {
-	data, err := s.Client.Put(fmt.Sprintf("/agents/%d", id), input)
+	data, err := s.Client.Put(fmt.Sprintf("/subagents/%d", id), input)
 	if err != nil {
 		return nil, err
 	}
@@ -71,7 +71,7 @@ func (s *AgentService) Update(id int, input AgentUpdate) (*Agent, error) {
 // only the definition is put away, and its name is freed for reuse. The API
 // refuses with a 409 while a run is in flight unless force is set.
 func (s *AgentService) Archive(id int, force bool) error {
-	path := fmt.Sprintf("/agents/%d", id)
+	path := fmt.Sprintf("/subagents/%d", id)
 	if force {
 		path += "?force=true"
 	}
@@ -80,7 +80,7 @@ func (s *AgentService) Archive(id int, force bool) error {
 }
 
 func (s *AgentService) Status(agentID int) (*AgentStatus, error) {
-	data, err := s.Client.Get(fmt.Sprintf("/agents/%d/status", agentID))
+	data, err := s.Client.Get(fmt.Sprintf("/subagents/%d/status", agentID))
 	if err != nil {
 		return nil, err
 	}
@@ -105,7 +105,7 @@ type SendMessageResponse struct {
 }
 
 func (s *AgentService) SendMessage(agentID int, input SendMessageInput) (*SendMessageResponse, error) {
-	data, err := s.Client.Post(fmt.Sprintf("/agents/%d/messages", agentID), input)
+	data, err := s.Client.Post(fmt.Sprintf("/subagents/%d/messages", agentID), input)
 	if err != nil {
 		return nil, err
 	}

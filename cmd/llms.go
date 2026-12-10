@@ -61,7 +61,7 @@ not running — try ` + "`nornsctl dev status`" + ` or ask the operator.
 
 ### Send a message and read the reply (most common operation)
 
-    nornsctl agents message <id> --content "..." --wait
+    nornsctl subagents message <id> --content "..." --wait
 
 The message body goes in --content (NOT a positional argument). --wait
 blocks until the run completes, fails, or asks a question, then prints
@@ -79,7 +79,7 @@ For a live multi-turn session (only in interactive terminals — do not
 use from scripts), there is a REPL that streams tool activity and
 handles ask_human inline:
 
-    nornsctl agents chat <id> [--gard <id>] [--conversation-key <key>]
+    nornsctl subagents chat <id> [--gard <id>] [--conversation-key <key>]
 
 ### Debug a failing run
 
@@ -96,12 +96,13 @@ or awaiting_tools with no progress usually means no worker is connected
 
 ### Agents
 
-    nornsctl agents list
-    nornsctl agents show <id>
-    nornsctl agents status <id>      # live process state
-    nornsctl agents create --name <n> --system-prompt <p> [--model <m>] [--purpose <p>]
-    nornsctl agents update <id> [same flags]
-    nornsctl agents archive <id> [id...] [--force]   # retire; runs and history stay
+    nornsctl agents list             # agents: the apps (Fulla, GoodHype)
+    nornsctl subagents list          # the units inside them
+    nornsctl subagents show <id>
+    nornsctl subagents status <id>      # live process state
+    nornsctl subagents create --name <n> --system-prompt <p> [--model <m>] [--purpose <p>]
+    nornsctl subagents update <id> [same flags]
+    nornsctl subagents archive <id> [id...] [--force]   # retire; runs and history stay
 
 ### Triggers (cron)
 

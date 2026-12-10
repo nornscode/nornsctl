@@ -18,7 +18,7 @@ type Client struct {
 func New(baseURL, apiKey string) *Client {
 	baseURL = strings.TrimRight(baseURL, "/")
 	return &Client{
-		BaseURL:    baseURL + "/api/v1",
+		BaseURL:    baseURL + "/api/v2",
 		APIKey:     apiKey,
 		HTTPClient: &http.Client{},
 	}

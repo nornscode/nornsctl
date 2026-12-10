@@ -13,7 +13,7 @@ type ConversationService struct {
 }
 
 func (s *ConversationService) List(agentID int) ([]Conversation, error) {
-	data, err := s.Client.Get(fmt.Sprintf("/agents/%d/conversations", agentID))
+	data, err := s.Client.Get(fmt.Sprintf("/subagents/%d/conversations", agentID))
 	if err != nil {
 		return nil, err
 	}
@@ -27,7 +27,7 @@ func (s *ConversationService) List(agentID int) ([]Conversation, error) {
 }
 
 func (s *ConversationService) Get(agentID int, key string) (*Conversation, error) {
-	data, err := s.Client.Get(fmt.Sprintf("/agents/%d/conversations/%s", agentID, url.PathEscape(key)))
+	data, err := s.Client.Get(fmt.Sprintf("/subagents/%d/conversations/%s", agentID, url.PathEscape(key)))
 	if err != nil {
 		return nil, err
 	}
@@ -41,6 +41,6 @@ func (s *ConversationService) Get(agentID int, key string) (*Conversation, error
 }
 
 func (s *ConversationService) Delete(agentID int, key string) error {
-	_, err := s.Client.Delete(fmt.Sprintf("/agents/%d/conversations/%s", agentID, url.PathEscape(key)))
+	_, err := s.Client.Delete(fmt.Sprintf("/subagents/%d/conversations/%s", agentID, url.PathEscape(key)))
 	return err
 }

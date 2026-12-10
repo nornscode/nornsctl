@@ -6,7 +6,8 @@ type Agent struct {
 	ID              int       `json:"id"`
 	Name            string    `json:"name"`
 	Purpose         *string   `json:"purpose"`
-	Status          string    `json:"status"`
+	AgentID         int       `json:"agent_id"`
+	Role            string    `json:"role"`
 	SystemPrompt    string    `json:"system_prompt"`
 	Model           *string   `json:"model"`
 	Mode            string    `json:"mode"`
@@ -20,7 +21,7 @@ type Agent struct {
 type AgentCreate struct {
 	Name         string       `json:"name"`
 	Purpose      string       `json:"purpose,omitempty"`
-	Status       string       `json:"status"`
+	Agent        string       `json:"agent,omitempty"`
 	SystemPrompt string       `json:"system_prompt"`
 	Model        string       `json:"model,omitempty"`
 	MaxSteps     *int         `json:"max_steps,omitempty"`
@@ -32,7 +33,6 @@ type AgentCreate struct {
 type AgentUpdate struct {
 	Name         *string `json:"name,omitempty"`
 	Purpose      *string `json:"purpose,omitempty"`
-	Status       *string `json:"status,omitempty"`
 	SystemPrompt *string `json:"system_prompt,omitempty"`
 	Model        *string `json:"model,omitempty"`
 }
@@ -47,7 +47,7 @@ type ModelConfig struct {
 
 type AgentStatus struct {
 	Status          string `json:"status"`
-	AgentID         int    `json:"agent_id"`
+	AgentID         int    `json:"subagent_id"`
 	RunID           *int   `json:"run_id"`
 	Step            int    `json:"step"`
 	ConversationID  *int   `json:"conversation_id"`
@@ -57,7 +57,7 @@ type AgentStatus struct {
 
 type Run struct {
 	ID               int               `json:"id"`
-	AgentID          int               `json:"agent_id"`
+	AgentID          int               `json:"subagent_id"`
 	ConversationID   *int              `json:"conversation_id"`
 	Status           string            `json:"status"`
 	TriggerType      string            `json:"trigger_type"`
@@ -114,7 +114,7 @@ type RunEvent struct {
 
 type Conversation struct {
 	ID            int       `json:"id"`
-	AgentID       int       `json:"agent_id"`
+	AgentID       int       `json:"subagent_id"`
 	Key           string    `json:"key"`
 	Summary       *string   `json:"summary"`
 	MessageCount  int       `json:"message_count"`
