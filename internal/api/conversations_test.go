@@ -24,7 +24,7 @@ func TestConversationKeyIsPathEscaped(t *testing.T) {
 	if _, err := svc.Get(3, "slack/C123?x=1"); err != nil {
 		t.Fatalf("get: %v", err)
 	}
-	want := "/api/v1/agents/3/conversations/slack%2FC123%3Fx=1"
+	want := "/api/v2/subagents/3/conversations/slack%2FC123%3Fx=1"
 	if gotPath != want || gotQuery != "" {
 		t.Errorf("get hit %q?%q, want %q", gotPath, gotQuery, want)
 	}

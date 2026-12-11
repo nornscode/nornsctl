@@ -263,7 +263,7 @@ func waitForPostgres() error {
 }
 
 func waitForNorns(port string) error {
-	url := fmt.Sprintf("http://localhost:%s/api/v1/agents", port)
+	url := fmt.Sprintf("http://localhost:%s/api/v2/subagents", port)
 	httpClient := &http.Client{Timeout: 2 * time.Second}
 
 	for i := 0; i < 60; i++ {

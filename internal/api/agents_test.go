@@ -24,8 +24,8 @@ func TestArchiveCallsDeleteAndPassesForce(t *testing.T) {
 	if err := svc.Archive(7, false); err != nil {
 		t.Fatalf("archive: %v", err)
 	}
-	if gotMethod != http.MethodDelete || gotPath != "/api/v1/agents/7" {
-		t.Errorf("got %s %s, want DELETE /api/v1/agents/7", gotMethod, gotPath)
+	if gotMethod != http.MethodDelete || gotPath != "/api/v2/subagents/7" {
+		t.Errorf("got %s %s, want DELETE /api/v2/subagents/7", gotMethod, gotPath)
 	}
 	if gotQuery != "" {
 		t.Errorf("unforced archive sent %q, want no query", gotQuery)

@@ -10,7 +10,7 @@ import (
 
 type Hook struct {
 	ID                  int       `json:"id"`
-	AgentID             int       `json:"agent_id"`
+	AgentID             int       `json:"subagent_id"`
 	Name                string    `json:"name"`
 	Token               string    `json:"token"`
 	Path                string    `json:"path"`
@@ -23,7 +23,7 @@ type Hook struct {
 }
 
 type HookCreate struct {
-	AgentID             int    `json:"agent_id"`
+	AgentID             int    `json:"subagent_id"`
 	Name                string `json:"name"`
 	MessagePath         string `json:"message_path,omitempty"`
 	ConversationKeyPath string `json:"conversation_key_path,omitempty"`

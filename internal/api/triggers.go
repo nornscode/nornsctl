@@ -11,7 +11,7 @@ import (
 
 type Trigger struct {
 	ID              int        `json:"id"`
-	AgentID         int        `json:"agent_id"`
+	AgentID         int        `json:"subagent_id"`
 	Name            string     `json:"name"`
 	Cron            string     `json:"cron"`
 	Message         string     `json:"message"`
@@ -23,7 +23,7 @@ type Trigger struct {
 }
 
 type TriggerCreate struct {
-	AgentID         int    `json:"agent_id"`
+	AgentID         int    `json:"subagent_id"`
 	Name            string `json:"name"`
 	Cron            string `json:"cron"`
 	Message         string `json:"message"`
@@ -46,7 +46,7 @@ type TriggerService struct {
 func (s *TriggerService) List(agentID int) ([]Trigger, error) {
 	path := "/triggers"
 	if agentID > 0 {
-		path += "?agent_id=" + url.QueryEscape(fmt.Sprintf("%d", agentID))
+		path += "?subagent_id=" + url.QueryEscape(fmt.Sprintf("%d", agentID))
 	}
 	data, err := s.Client.Get(path)
 	if err != nil {

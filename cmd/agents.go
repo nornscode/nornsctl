@@ -12,8 +12,8 @@ import (
 )
 
 var agentsCmd = &cobra.Command{
-	Use:   "agents",
-	Short: "Manage agents",
+	Use:   "subagents",
+	Short: "Manage subagents (the units inside an agent)",
 }
 
 var agentsListCmd = &cobra.Command{
@@ -27,13 +27,13 @@ var agentsListCmd = &cobra.Command{
 		}
 
 		w := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
-		fmt.Fprintln(w, "ID\tNAME\tSTATUS\tMODE\tMODEL")
+		fmt.Fprintln(w, "ID\tNAME\tAGENT\tROLE\tMODEL")
 		for _, a := range agents {
 			model := ""
 			if a.Model != nil {
 				model = *a.Model
 			}
-			fmt.Fprintf(w, "%d\t%s\t%s\t%s\t%s\n", a.ID, a.Name, a.Status, a.Mode, model)
+			fmt.Fprintf(w, "%d\t%s\t%d\t%s\t%s\n", a.ID, a.Name, a.AgentID, a.Role, model)
 		}
 		return w.Flush()
 	},
@@ -57,7 +57,8 @@ var agentsShowCmd = &cobra.Command{
 
 		fmt.Printf("ID:               %d\n", a.ID)
 		fmt.Printf("Name:             %s\n", a.Name)
-		fmt.Printf("Status:           %s\n", a.Status)
+		fmt.Printf("Agent:            %d\n", a.AgentID)
+		fmt.Printf("Role:             %s\n", a.Role)
 		fmt.Printf("Mode:             %s\n", a.Mode)
 		if a.Model != nil {
 			fmt.Printf("Model:            %s\n", *a.Model)
@@ -83,14 +84,14 @@ var agentsCreateCmd = &cobra.Command{
 	RunE: func(cmd *cobra.Command, args []string) error {
 		name, _ := cmd.Flags().GetString("name")
 		systemPrompt, _ := cmd.Flags().GetString("system-prompt")
-		status, _ := cmd.Flags().GetString("status")
+		agent, _ := cmd.Flags().GetString("agent")
 		purpose, _ := cmd.Flags().GetString("purpose")
 		model, _ := cmd.Flags().GetString("model")
 
 		input := api.AgentCreate{
 			Name:         name,
 			SystemPrompt: systemPrompt,
-			Status:       status,
+			Agent:        agent,
 			Purpose:      purpose,
 			Model:        model,
 		}
@@ -125,10 +126,6 @@ var agentsUpdateCmd = &cobra.Command{
 		if cmd.Flags().Changed("system-prompt") {
 			v, _ := cmd.Flags().GetString("system-prompt")
 			input.SystemPrompt = &v
-		}
-		if cmd.Flags().Changed("status") {
-			v, _ := cmd.Flags().GetString("status")
-			input.Status = &v
 		}
 		if cmd.Flags().Changed("purpose") {
 			v, _ := cmd.Flags().GetString("purpose")
@@ -320,7 +317,7 @@ func init() {
 
 	agentsCreateCmd.Flags().String("name", "", "Agent name (required)")
 	agentsCreateCmd.Flags().String("system-prompt", "", "System prompt (required)")
-	agentsCreateCmd.Flags().String("status", "idle", "Agent status (inactive, idle, running)")
+	agentsCreateCmd.Flags().String("agent", "", "Agent (slug or id) the subagent belongs to; default: the default agent")
 	agentsCreateCmd.Flags().String("purpose", "", "Agent purpose")
 	agentsCreateCmd.Flags().String("model", "", "LLM model")
 	agentsCreateCmd.MarkFlagRequired("name")
@@ -328,7 +325,6 @@ func init() {
 
 	agentsUpdateCmd.Flags().String("name", "", "Agent name")
 	agentsUpdateCmd.Flags().String("system-prompt", "", "System prompt")
-	agentsUpdateCmd.Flags().String("status", "", "Agent status")
 	agentsUpdateCmd.Flags().String("purpose", "", "Agent purpose")
 	agentsUpdateCmd.Flags().String("model", "", "LLM model")
 

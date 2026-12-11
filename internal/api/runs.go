@@ -27,7 +27,7 @@ func (s *RunService) List(limit int) ([]Run, error) {
 }
 
 func (s *RunService) ListByAgent(agentID int) ([]Run, error) {
-	data, err := s.Client.Get(fmt.Sprintf("/agents/%d/runs", agentID))
+	data, err := s.Client.Get(fmt.Sprintf("/subagents/%d/runs", agentID))
 	if err != nil {
 		return nil, err
 	}
@@ -96,7 +96,7 @@ type ForkRequest struct {
 type ForkResponse struct {
 	Status  string `json:"status"`
 	RunID   int    `json:"run_id"`
-	AgentID int    `json:"agent_id"`
+	AgentID int    `json:"subagent_id"`
 }
 
 // Fork starts a new run from the history of run id after step, in a fresh

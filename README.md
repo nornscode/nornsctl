@@ -71,13 +71,14 @@ Generates a ready-to-run agent worker project. Every scaffold ships an `AGENTS.m
 ### Agents
 
 ```
-nornsctl agents list                              List agents
-nornsctl agents show <id>                         Show agent details
-nornsctl agents create --name ... --system-prompt ... Create an agent
-nornsctl agents update <id> --name ...            Update an agent
-nornsctl agents status <id>                       Get agent process status
-nornsctl agents message <id> --content "..." [--wait [--timeout N]]
-nornsctl agents archive <id> [id...] [--force]    Retire agents; runs and history are kept
+nornsctl agents list                              List agents (apps: Fulla, GoodHype)
+nornsctl subagents list                           List subagents
+nornsctl subagents show <id>                         Show agent details
+nornsctl subagents create --name ... --system-prompt ... Create an agent
+nornsctl subagents update <id> --name ...            Update an agent
+nornsctl subagents status <id>                       Get agent process status
+nornsctl subagents message <id> --content "..." [--wait [--timeout N]]
+nornsctl subagents archive <id> [id...] [--force]    Retire agents; runs and history are kept
                                                   Send a message; --wait blocks until the run
                                                   completes, fails, or asks a question
 ```
