@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/amackera/nornsctl/internal/api"
+	"github.com/nornscode/nornsctl/internal/api"
 )
 
 func TestCostLines(t *testing.T) {

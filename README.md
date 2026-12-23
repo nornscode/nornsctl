@@ -4,16 +4,25 @@ CLI for the [Norns](https://github.com/nornscode/norns) durable agent runtime.
 
 ## Quickstart
 
+You need Docker running, Homebrew and an Anthropic API key.
+
 ```bash
-brew install nornscode/tap/nornsctl
-nornsctl dev
+brew install nornscode/tap/nornsctl uv
+nornsctl dev up
 nornsctl new my-agent
 cd my-agent
-uv sync
+export ANTHROPIC_API_KEY=sk-ant-...
 uv run my-agent-worker
 ```
 
-That's it. You have a running Norns server and a connected agent worker.
+That starts a Norns server and an agent worker. In a second terminal, send the agent a message:
+
+```bash
+cd my-agent
+uv run my-agent-client
+```
+
+`nornsctl dev down` stops the server.
 
 ## Install
 

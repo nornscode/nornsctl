@@ -5,7 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/amackera/nornsctl/internal/client"
+	"github.com/nornscode/nornsctl/internal/client"
 )
 
 // A conversation key is caller-chosen text; it must stay one path segment

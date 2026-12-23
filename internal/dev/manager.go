@@ -122,7 +122,7 @@ or set:
 			"-p", port + ":4000",
 			"-e", "DATABASE_URL=" + databaseURL,
 			"-e", "SECRET_KEY_BASE=" + state.SecretKeyBase,
-			"-e", "NORNS_DEFAULT_TENANT_KEY=" + state.APIKey,
+			"-e", "NORNS_DEFAULT_ACCOUNT_KEY=" + state.APIKey,
 			"-e", "PHX_HOST=localhost",
 			"-e", "PORT=4000",
 			nornsImage,

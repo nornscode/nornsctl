@@ -8,7 +8,7 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/amackera/nornsctl/internal/dev"
+	"github.com/nornscode/nornsctl/internal/dev"
 )
 
 // SupportedLanguages returns the list of available template languages.

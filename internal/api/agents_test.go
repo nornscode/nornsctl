@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/amackera/nornsctl/internal/client"
+	"github.com/nornscode/nornsctl/internal/client"
 )
 
 func TestArchiveCallsDeleteAndPassesForce(t *testing.T) {

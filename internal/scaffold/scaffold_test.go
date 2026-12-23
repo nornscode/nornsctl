@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/amackera/nornsctl/internal/dev"
+	"github.com/nornscode/nornsctl/internal/dev"
 )
 
 // The .env wired from dev state holds the API key, so it must not be

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/amackera/nornsctl/internal/client"
+	"github.com/nornscode/nornsctl/internal/client"
 	"github.com/spf13/cobra"
 )
 

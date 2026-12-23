@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"text/tabwriter"
 
-	"github.com/amackera/nornsctl/internal/api"
-	"github.com/amackera/nornsctl/internal/ws"
+	"github.com/nornscode/nornsctl/internal/api"
+	"github.com/nornscode/nornsctl/internal/ws"
 	"github.com/spf13/cobra"
 )
 
