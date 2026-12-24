@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/amackera/nornsctl/internal/scaffold"
+	"github.com/nornscode/nornsctl/internal/scaffold"
 	"github.com/spf13/cobra"
 )
 

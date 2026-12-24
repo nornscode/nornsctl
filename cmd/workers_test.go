@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/amackera/nornsctl/internal/api"
+	"github.com/nornscode/nornsctl/internal/api"
 )
 
 func TestWorkerTools(t *testing.T) {

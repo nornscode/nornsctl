@@ -11,8 +11,8 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/amackera/nornsctl/internal/api"
-	"github.com/amackera/nornsctl/internal/client"
+	"github.com/nornscode/nornsctl/internal/api"
+	"github.com/nornscode/nornsctl/internal/client"
 	"github.com/spf13/cobra"
 )
 

@@ -1,6 +1,6 @@
 package main
 
-import "github.com/amackera/nornsctl/cmd"
+import "github.com/nornscode/nornsctl/cmd"
 
 var version = "dev"
 

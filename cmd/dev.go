@@ -3,7 +3,7 @@ package cmd
 import (
 	"time"
 
-	"github.com/amackera/nornsctl/internal/dev"
+	"github.com/nornscode/nornsctl/internal/dev"
 	"github.com/spf13/cobra"
 )
 

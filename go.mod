@@ -1,4 +1,4 @@
-module github.com/amackera/nornsctl
+module github.com/nornscode/nornsctl
 
 go 1.25.5
 

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/amackera/nornsctl/internal/client"
+	"github.com/nornscode/nornsctl/internal/client"
 )
 
 type AgentService struct {

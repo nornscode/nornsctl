@@ -6,7 +6,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/amackera/nornsctl/internal/client"
+	"github.com/nornscode/nornsctl/internal/client"
 )
 
 type Trigger struct {

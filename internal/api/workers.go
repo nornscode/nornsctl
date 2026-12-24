@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/amackera/nornsctl/internal/client"
+	"github.com/nornscode/nornsctl/internal/client"
 )
 
 // Worker is a worker currently holding a connection to Norns. The list is

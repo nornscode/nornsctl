@@ -7,7 +7,7 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"github.com/amackera/nornsctl/internal/api"
+	"github.com/nornscode/nornsctl/internal/api"
 	"github.com/spf13/cobra"
 )
 
